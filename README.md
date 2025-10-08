@@ -1,5 +1,50 @@
-# Vue 3 + TypeScript + Vite
+# 电子联谱
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+一款基于 Vue 3 和 AntV G6 开发的现代化、交互式电子族谱应用。本项目旨在将传统的族谱数据以可视化的方式呈现，提供强大的交互功能和分析工具，帮助用户轻松探索和理解家族历史。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## ✨ 功能特性
+
+- **交互式图谱**: 使用 AntV G6 引擎渲染，支持流畅的平移、缩放、展开/折叠分支，带来极佳的浏览体验。
+- **成员搜索**: 内置强大的搜索功能，可以按姓名、字、谥号等快速定位到任何一位家族成员。
+- **详细信息展示**: 点击任意成员，即可在弹窗中查看其详细资料，包括生卒年月、配偶信息、个人描述等。
+- **响应式设计**: 完美适配桌面和移动设备，在不同尺寸的屏幕上都能获得良好的操作体验。
+- **便捷的视图控制**: 提供“重置视图”、“适应画布”和“下载图片”等实用工具，方便用户浏览和保存图谱。
+- **强大的分析工具**:
+  - **共同先祖查找**: 选择任意两位成员，即可快速找到他们最近的共同祖先。
+  - **辈分计算**: 自动计算并显示任意两位成员之间的准确辈分关系。
+  - **祖宗十八代**: 一键生成指定成员的“祖宗十八代”列表，清晰展示其直系血亲。
+
+## 🛠️ 技术栈
+
+- **前端框架**: [Vue 3](https://vuejs.org/)
+- **构建工具**: [Vite](https://vitejs.dev/)
+- **编程语言**: [TypeScript](https://www.typescriptlang.org/)
+- **图可视化**: [AntV G6](https://g6.antv.vision/)
+- **UI 样式**: [Tailwind CSS](https://tailwindcss.com/)
+- **包管理器**: [pnpm](https://pnpm.io/)
+
+## 🚀 项目启动
+
+1.  **克隆仓库**
+    ```bash
+    git clone <your-repository-url>
+    cd vue-genealogy
+    ```
+
+2.  **安装依赖**
+    项目使用 `pnpm` 作为包管理器，请确保已安装 pnpm。
+    ```bash
+    pnpm install
+    ```
+
+3.  **运行开发服务器**
+    ```bash
+    pnpm dev
+    ```
+    启动后，在浏览器中打开 `http://localhost:5173` (或其他指定的端口) 即可查看。
+
+## 📜 可用脚本
+
+- `pnpm dev`: 启动开发服务器。
+- `pnpm build`: 将项目打包构建为生产环境代码。
+- `pnpm preview`: 在本地预览生产环境的构建结果。
