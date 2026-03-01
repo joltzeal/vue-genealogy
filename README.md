@@ -199,8 +199,14 @@ git push origin main
 2. 找到 **D1 database bindings**
 3. 点击 **Add binding**：
    - Variable name: `DB`
-   - D1 database: 选择 `genealogy`
+   - D1 database: 选择 `genealogy`（如果没有，先创建：`wrangler d1 create genealogy`）
 4. 点击 **Save**
+
+> **注意**：如果你还没有创建 D1 数据库，先运行：
+> ```bash
+> wrangler d1 create genealogy
+> ```
+> 记下返回的 `database_id`，在 Cloudflare Dashboard 中选择对应的数据库。
 
 ### 第四步：设置环境变量（可选）
 
