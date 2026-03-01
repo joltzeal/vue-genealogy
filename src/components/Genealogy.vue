@@ -1717,9 +1717,7 @@ const fetchData = async () => {
     loading.value = true;
     error.value = "";
 
-    const response = await fetch(
-      "https://genealogy.ameno.space/api/data"
-    );
+    const response = await fetch("/api/tree");
 
     if (!response.ok) {
       throw new Error(`HTTP 错误: ${response.status}`);
@@ -1730,6 +1728,8 @@ const fetchData = async () => {
     if (result.data && Array.isArray(result.data) && result.data.length > 0) {
       genealogyData.value = result.data[0];
       treeData.value = result.data[0];
+      console.log(treeData.value);
+      
       console.log("族谱数据加载成功:", genealogyData.value);
 
       // 等待DOM更新和容器挂载
@@ -1843,9 +1843,7 @@ const searchPerson = async (query: string): Promise<any[]> => {
 
   try {
     const response = await fetch(
-      `https://genealogy.ameno.space/api/genealogy/search?q=${encodeURIComponent(
-        query
-      )}`
+      `/api/search?q=${encodeURIComponent(query)}`
     );
 
     if (!response.ok) {
@@ -1853,11 +1851,11 @@ const searchPerson = async (query: string): Promise<any[]> => {
     }
 
     const result = await response.json();
-    return result.success ? result.data || [] : [];
-      } catch (error: any) {
-      console.error("搜索人员失败:", error);
-      return [];
-    }
+    return Array.isArray(result) ? result : [];
+  } catch (error: any) {
+    console.error("搜索人员失败:", error);
+    return [];
+  }
 };
 
 // 查找共同先祖

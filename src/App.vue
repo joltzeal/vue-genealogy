@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import Genealogy from './components/Genealogy.vue'
 </script>
 
 <template>
   <div id="app" class="min-h-screen">
-    <Genealogy />
+    <router-view />
   </div>
 </template>
 
